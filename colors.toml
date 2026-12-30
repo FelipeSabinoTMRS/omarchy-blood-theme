@@ -1,0 +1,44 @@
+# Blood — Omarchy theme in the style of https://blood-lang.org/
+# Every value below is a hex color found in the site's CSS (see README for where each one is used).
+
+mode = "dark"
+
+# Signal, selection and muted surfaces
+accent = "#dc1f3a"                 # --bs-red: logo drop, BLOOD wordmark, links, keywords
+selection = "#191919"              # dark panel gray used across the site
+selection_foreground = "#ffffff"
+muted = "#686868"                  # --bs-ink-3: punctuation and comments in code samples
+
+# Grounds — near-black "ink"
+background = "#0a0a0a"             # --bs-ground
+dark_background = "#090909"        # body background / theme-color
+darker_background = "#050505"
+lighter_background = "#1c1c1c"
+
+# Foregrounds
+foreground = "#f2f2f2"             # --bs-head-ink
+dark_foreground = "#686868"        # --bs-ink-3
+light_foreground = "#a2a2a2"       # --bs-ink-2 in the section bands
+bright_foreground = "#ffffff"      # .blood-sheet text color
+
+# Window borders — Blood red into the site's brighter hover red
+hyprland_active_border = "rgba(dc1f3aff) rgba(f23652ff) 45deg"
+hyprland_inactive_border = "rgba(262626aa)"
+
+# ANSI / semantic palette
+red = "#f23652"                    # logo hover red (readable on #0a0a0a, 5.1:1)
+orange = "#e84c61"                 # lighter Blood red (site has no orange)
+yellow = "#d1bc8c"                 # strings and numbers in code samples (.tk-s, .tk-n)
+green = "#9ccb7e"                  # diff "+" marks
+cyan = "#9ff0d0"                   # mint of the kawaii (hemo) mode: ok status, diff "+"
+blue = "#c5b0ce"                   # muted plum of the kawaii mode (secondary ink)
+magenta = "#cdb8ff"                # lavender of the kawaii mode
+brown = "#4b1a26"                  # dark blood red (beat-bar kick)
+
+# Bright variants
+bright_red = "#ff4763"             # highlighted warning notes
+bright_yellow = "#ffe6a3"          # pale gold of the kawaii mode
+bright_green = "#d8fcf0"           # pale mint of the kawaii mode
+bright_cyan = "#9ff0d0"
+bright_blue = "#f1d5e3"            # pale pink text of the kawaii mode
+bright_magenta = "#ff93ae"         # pink accent of the kawaii mode

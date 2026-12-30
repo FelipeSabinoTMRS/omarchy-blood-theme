@@ -1,0 +1,16 @@
+Blood-Adwaita cursor theme
+
+Modified version of the Adwaita cursors by the GNOME Project.
+Source: https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+Original package: adwaita-cursors 51.0-1 (Arch Linux).
+
+Modifications (2026): white and light gray pixels were recolored to red (#dc1f3a).
+Black fills, shadows, transparency, hotspots, sizes, animation timings and aliases
+were preserved.
+
+This work is distributed under the same licensing terms as the original Adwaita
+cursors: Creative Commons Attribution-ShareAlike 3.0 Unported (CC-BY-SA-3.0)
+or GNU Lesser General Public License version 3 only (LGPL-3.0-only).
+
+CC-BY-SA-3.0: https://creativecommons.org/licenses/by-sa/3.0/
+LGPL-3.0: https://www.gnu.org/licenses/lgpl-3.0.html
