@@ -36,24 +36,40 @@ omarchy theme set blood
 | muted | `#686868` |
 | selection | `#dc1f3a` |
 | selection_foreground | `#ffffff` |
-| red | `#f23652` |
-| bright_red | `#ff4763` |
-| orange | `#e84c61` |
+| red | `#dc1f3a` |
+| bright_red | `#ff4258` |
+| orange | `#ff4258` |
 | yellow | `#d1bc8c` |
-| bright_yellow | `#ffe6a3` |
-| green | `#9ccb7e` |
-| bright_green | `#d8fcf0` |
-| cyan | `#9ff0d0` |
-| bright_cyan | `#9ff0d0` |
-| blue | `#c5b0ce` |
-| bright_blue | `#f1d5e3` |
-| magenta | `#cdb8ff` |
-| bright_magenta | `#ff93ae` |
-| brown | `#4b1a26` |
+| bright_yellow | `#d1bc8c` |
+| green | `#d1bc8c` |
+| bright_green | `#d1bc8c` |
+| cyan | `#a8a195` |
+| bright_cyan | `#aaaaaa` |
+| blue | `#ffffff` |
+| bright_blue | `#e2e2e2` |
+| magenta | `#ff4258` |
+| bright_magenta | `#dc1f3a` |
+| brown | `#a8a195` |
 
 Wallpaper glow: `#1c070b`, fading into the dark background. Active window borders use a gradient from `#dc1f3a` to `#f23652`; inactive borders are `#262626` at about 67% opacity.
 
-The default Blood website palette has no blue. The blue, cyan, and magenta terminal colors use the mint, plum, pink, and lavender tones of the site's kawaii mode.
+### Code colors
+
+The code colors are taken exactly from the default (non-kawaii) code samples on [blood-lang.org](https://blood-lang.org/). They use only red, white, gray and gold. The site's type color, `#a8a195`, is a warm gray.
+
+| Site CSS | Hex | Used in the theme for |
+|---|---|---|
+| `.blood-sheet .tk-k` (`--bs-red`) | `#dc1f3a` | Keywords and booleans; ANSI red (1) and bright magenta (13); diff deletions |
+| `.blood-sheet .tk-s`, `.tk-n` | `#d1bc8c` | Strings, numbers and constants; ANSI yellow (3, 11) and green (2, 10); diff additions and executables in `ls` |
+| `.blood-sheet .tk-f`, `.tk-a` | `#ffffff` | Functions, attributes and macros; ANSI blue (4) and bright white (15); directories in `ls` |
+| `.blood-sheet .tk-t` | `#a8a195` | Types; ANSI cyan (6) |
+| `.blood-sheet .tk-p`, `.tk-c` | `#686868` | Punctuation, operators and italic comments; ANSI bright black (8) |
+| `.blood-sheet pre` | `#e2e2e2` | Plain code text, variables and fields; ANSI bright blue (12) |
+| `.rd-page .rust-life` | `#ff4258` | Rust lifetimes; ANSI bright red (9) and magenta (5); diff headers |
+| `.rd-page .source-note` | `#aaaaaa` | ANSI bright cyan (14) |
+| `--bs-ground` | `#0a0a0a` | Background; ANSI black (0) |
+
+ANSI white (7) is the theme's main foreground, `#f2f2f2`, from the site's `--bs-head-ink`. The site has only one gold, so the yellow and green terminal slots share it. Neovim, Helix, VS Code, Obsidian, Hermes and Pi use the exact token colors above; btop uses the same palette for its boxes, meters and graphs.
 
 ## Wallpapers
 
@@ -83,7 +99,7 @@ The animation plays through Omarchy's built-in wallpaper engine, `owe`, and paus
 
 ## Neovim
 
-For security, themes installed from Git with `omarchy theme install` do not apply `neovim.lua` or other Lua files. No manual action is needed: Omarchy generates the Neovim colors from `colors.toml` using its aether.nvim template.
+For security, themes installed from Git with `omarchy theme install` do not apply `neovim.lua` or other Lua files. No manual action is needed: Omarchy generates the Neovim colors from `colors.toml` using its aether.nvim template. To match each syntax token to blood-lang.org exactly, run the extras script below, which installs those syntax highlights as a user plugin.
 
 ## Selection and text caret
 
@@ -110,7 +126,7 @@ What it installs:
 | `~/.config/alacritty/alacritty.toml` | Thin red beam caret |
 | `~/.config/kitty/kitty.conf` | Thin red beam caret |
 | `~/.config/ghostty/config` | Thin red bar caret |
-| `~/.config/nvim/after/plugin/blood-extras.lua` | Thin red bar caret (`guicursor` `ver25`), red Visual selection |
+| `~/.config/nvim/after/plugin/blood-extras.lua` | Thin red bar caret (`guicursor` `ver25`), red Visual selection, exact blood-lang.org syntax colors |
 | `~/.local/share/icons/Blood-Adwaita` | Mouse pointer with burgundy fill and red outline |
 | `~/.config/hypr/input.lua` | `XCURSOR_THEME=Blood-Adwaita`, only if that file does not already set `XCURSOR_THEME` |
 

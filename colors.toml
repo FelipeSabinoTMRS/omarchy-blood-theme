@@ -25,20 +25,20 @@ bright_foreground = "#ffffff"      # .blood-sheet text color
 hyprland_active_border = "rgba(dc1f3aff) rgba(f23652ff) 45deg"
 hyprland_inactive_border = "rgba(262626aa)"
 
-# ANSI / semantic palette
-red = "#f23652"                    # logo hover red (readable on #0a0a0a, 5.1:1)
-orange = "#e84c61"                 # lighter Blood red (site has no orange)
-yellow = "#d1bc8c"                 # strings and numbers in code samples (.tk-s, .tk-n)
-green = "#9ccb7e"                  # diff "+" marks
-cyan = "#9ff0d0"                   # mint of the kawaii (hemo) mode: ok status, diff "+"
-blue = "#c5b0ce"                   # muted plum of the kawaii mode (secondary ink)
-magenta = "#cdb8ff"                # lavender of the kawaii mode
-brown = "#4b1a26"                  # dark blood red (beat-bar kick)
+# ANSI / semantic palette: only colors from the default blood-lang.org code samples
+red = "#dc1f3a"                   # keyword red (.tk-k); deletions in git diff
+yellow = "#d1bc8c"                # strings and numbers (.tk-s, .tk-n)
+orange = "#ff4258"                # Rust lifetimes (.rust-life); changed items
+green = "#d1bc8c"                 # gold for additions in git diff and executables in ls
+cyan = "#a8a195"                  # warm gray of types (.tk-t); diff hunks and symlinks
+blue = "#ffffff"                  # functions and attributes (.tk-f, .tk-a); directories in ls
+magenta = "#ff4258"               # Rust lifetimes (.rust-life); diff headers and git branches
+brown = "#a8a195"                 # warm gray of types (.tk-t)
 
 # Bright variants
-bright_red = "#ff4763"             # highlighted warning notes
-bright_yellow = "#ffe6a3"          # pale gold of the kawaii mode
-bright_green = "#d8fcf0"           # pale mint of the kawaii mode
-bright_cyan = "#9ff0d0"
-bright_blue = "#f1d5e3"            # pale pink text of the kawaii mode
-bright_magenta = "#ff93ae"         # pink accent of the kawaii mode
+bright_red = "#ff4258"            # Rust lifetimes and warning notes (.rust-life)
+bright_yellow = "#d1bc8c"         # strings and numbers (.tk-s, .tk-n)
+bright_green = "#d1bc8c"          # gold for additions and executables
+bright_cyan = "#aaaaaa"           # gray of notes beside code (.source-note)
+bright_blue = "#e2e2e2"           # plain text in code samples (.blood-sheet pre)
+bright_magenta = "#dc1f3a"        # keyword red (.tk-k)

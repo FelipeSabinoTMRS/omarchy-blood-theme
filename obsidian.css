@@ -1,0 +1,107 @@
+/* Omarchy Theme for Obsidian */
+
+.theme-dark, .theme-light {
+  /* Core colors */
+  --background-primary: #0a0a0a;
+  --background-primary-alt: #0a0a0a;
+  --background-secondary: #0a0a0a;
+  --background-secondary-alt: #0a0a0a;
+  --text-normal: #f2f2f2;
+
+  /* Selection colors */
+  --text-selection: #dc1f3a;
+
+  /* Border color */
+  --background-modifier-border: #686868;
+
+  /* Semantic heading colors */
+  --text-title-h1: #dc1f3a;
+  --text-title-h2: #d1bc8c;
+  --text-title-h3: #d1bc8c;
+  --text-title-h4: #ffffff;
+  --text-title-h5: #ff4258;
+  --text-title-h6: #ff4258;
+
+  /* Links and accents */
+  --text-link: #ffffff;
+  --text-accent: #dc1f3a;
+  --text-accent-hover: #dc1f3a;
+  --interactive-accent: #dc1f3a;
+  --interactive-accent-hover: #dc1f3a;
+
+  /* Muted text */
+  --text-muted: color-mix(in srgb, #f2f2f2 70%, transparent);
+  --text-faint: color-mix(in srgb, #f2f2f2 55%, transparent);
+
+  /* Code */
+  --code-normal: #e2e2e2;
+
+  /* Errors and success */
+  --text-error: #dc1f3a;
+  --text-error-hover: #dc1f3a;
+  --text-success: #d1bc8c;
+
+  /* Tags */
+  --tag-color: #a8a195;
+  --tag-background: #686868;
+
+  /* Graph */
+  --graph-line: #686868;
+  --graph-node: #dc1f3a;
+  --graph-node-focused: #ffffff;
+  --graph-node-tag: #a8a195;
+  --graph-node-attachment: #d1bc8c;
+}
+
+/* Headers */
+.cm-header-1, .markdown-rendered h1 { color: var(--text-title-h1); }
+.cm-header-2, .markdown-rendered h2 { color: var(--text-title-h2); }
+.cm-header-3, .markdown-rendered h3 { color: var(--text-title-h3); }
+.cm-header-4, .markdown-rendered h4 { color: var(--text-title-h4); }
+.cm-header-5, .markdown-rendered h5 { color: var(--text-title-h5); }
+.cm-header-6, .markdown-rendered h6 { color: var(--text-title-h6); }
+
+/* Code blocks */
+.markdown-rendered code {
+  color: #e2e2e2;
+}
+
+/* Syntax highlighting */
+.cm-s-obsidian span.cm-keyword { color: #dc1f3a; }
+.cm-s-obsidian span.cm-string { color: #d1bc8c; }
+.cm-s-obsidian span.cm-number { color: #d1bc8c; }
+.cm-s-obsidian span.cm-comment { color: #686868; }
+.cm-s-obsidian span.cm-operator { color: #686868; }
+.cm-s-obsidian span.cm-def { color: #ffffff; }
+
+/* Blood code palette: default blood-lang.org code samples */
+.cm-s-obsidian span.cm-def, .cm-s-obsidian span.cm-function { color: #ffffff; }
+.cm-s-obsidian span.cm-variable, .cm-s-obsidian span.cm-property { color: #e2e2e2; }
+.cm-s-obsidian span.cm-typeName, .cm-s-obsidian span.cm-builtin { color: #a8a195; }
+.cm-s-obsidian span.cm-atom { color: #dc1f3a; }
+.cm-s-obsidian span.cm-meta { color: #ffffff; }
+.cm-s-obsidian span.cm-bracket, .cm-s-obsidian span.cm-punctuation { color: #686868; }
+
+/* Links */
+.markdown-rendered a {
+  color: var(--text-link);
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+  border-left-color: #dc1f3a;
+}
+
+/* Active elements */
+.workspace-leaf.mod-active .workspace-leaf-header-title {
+  color: var(--interactive-accent);
+}
+
+.nav-file-title.is-active {
+  color: var(--interactive-accent);
+}
+
+/* Search results */
+.search-result-file-title {
+  color: var(--interactive-accent);
+}
