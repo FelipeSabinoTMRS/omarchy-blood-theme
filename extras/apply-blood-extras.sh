@@ -136,7 +136,9 @@ EOF
 [cursor]
 style=beam
 beam-thickness=1px
-color=0a0a0a dc1f3a
+
+[colors-dark]
+cursor=0a0a0a dc1f3a
 EOF
     log "Foot: thin red beam caret"
   fi
