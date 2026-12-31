@@ -1,0 +1,26 @@
+/* Text selection */
+selection,
+*:selected,
+*:selected:focus {
+  background-color: #dc1f3a;
+  color: #ffffff;
+}
+
+label selection,
+label:selected,
+*:selected label,
+*:selected label:selected {
+  background-color: #dc1f3a;
+  color: #ffffff;
+}
+
+/* Text caret */
+entry,
+text,
+textview,
+textview text,
+spinbutton,
+.view {
+  caret-color: #dc1f3a;
+}
+

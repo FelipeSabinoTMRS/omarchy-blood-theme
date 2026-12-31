@@ -5,7 +5,7 @@ mode = "dark"
 
 # Signal, selection and muted surfaces
 accent = "#dc1f3a"                 # --bs-red: logo drop, BLOOD wordmark, links, keywords
-selection = "#191919"              # dark panel gray used across the site
+selection = "#dc1f3a"              # selected text: Blood red (--bs-red), white text on it is 4.9:1
 selection_foreground = "#ffffff"
 muted = "#686868"                  # --bs-ink-3: punctuation and comments in code samples
 

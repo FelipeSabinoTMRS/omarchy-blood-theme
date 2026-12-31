@@ -34,7 +34,7 @@ omarchy theme set blood
 | light_foreground | `#a2a2a2` |
 | dark_foreground | `#686868` |
 | muted | `#686868` |
-| selection | `#191919` |
+| selection | `#dc1f3a` |
 | selection_foreground | `#ffffff` |
 | red | `#f23652` |
 | bright_red | `#ff4763` |
@@ -85,9 +85,50 @@ The animation plays through Omarchy's built-in wallpaper engine, `owe`, and paus
 
 For security, themes installed from Git with `omarchy theme install` do not apply `neovim.lua` or other Lua files. No manual action is needed: Omarchy generates the Neovim colors from `colors.toml` using its aether.nvim template.
 
-## Optional: red cursor
+## Selection and text caret
 
-Blood-Adwaita is a black cursor with red `#dc1f3a` outlines.
+Selected text is highlighted in Blood red `#dc1f3a` with white text (contrast 4.9:1). This comes from `selection` and `selection_foreground` in [`colors.toml`](colors.toml), so it applies to the terminals (Alacritty, Foot, Kitty, Ghostty), Neovim's Visual mode, Helix, VS Code, Obsidian, and btop's selected row.
+
+Omarchy 4.6.1 has no theme key for the text caret color: terminals and Neovim get a white caret from `bright_foreground`. The caret shape is also a setting of each app, not of the theme. Both are handled by the extras script below.
+
+## Extras: red selection in GTK apps, thin red caret, red pointer
+
+`omarchy theme install` copies the theme, but it does not run anything from it. The extras live in [`extras/`](extras/) and are installed by a script you run yourself:
+
+```bash
+~/.config/omarchy/themes/blood/extras/apply-blood-extras.sh
+```
+
+The script runs as your user, never uses sudo, and only changes files under your home directory. It is safe to run more than once. Before its first change to a file, it saves the original in `~/.local/state/blood-extras/backup/`. It adds marked blocks (`>>> blood-extras >>>` ... `<<< blood-extras <<<`) instead of rewriting your settings.
+
+What it installs:
+
+| Where | Change |
+|---|---|
+| `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/gtk.css` | Red selection with white text, red text caret in GTK 3 and GTK 4 apps |
+| `~/.config/foot/foot.ini` | Thin red beam caret (`style=beam`, `beam-thickness=1px`) |
+| `~/.config/alacritty/alacritty.toml` | Thin red beam caret |
+| `~/.config/kitty/kitty.conf` | Thin red beam caret |
+| `~/.config/ghostty/config` | Thin red bar caret |
+| `~/.config/nvim/after/plugin/blood-extras.lua` | Thin red bar caret (`guicursor` `ver25`), red Visual selection |
+| `~/.local/share/icons/Blood-Adwaita` | Mouse pointer with red fill and light red outline |
+| `~/.config/hypr/input.lua` | `XCURSOR_THEME=Blood-Adwaita`, only if that file does not already set `XCURSOR_THEME` |
+
+Terminal configs are only touched for terminals that are installed or already configured. At the end the script runs `omarchy theme refresh`, which regenerates the theme files without changing the current wallpaper.
+
+To undo all of it and restore the saved originals:
+
+```bash
+~/.config/omarchy/themes/blood/extras/apply-blood-extras.sh --revert
+```
+
+`apply-blood-extras.sh --status` lists the files it manages. Use `--no-refresh` to skip the theme refresh.
+
+Restart open terminals, editors, and GTK apps afterwards. Log out and back in if some apps keep the old mouse pointer.
+
+### Red mouse pointer
+
+Blood-Adwaita is the Adwaita pointer with a red `#dc1f3a` fill and a light red `#ff6b7f` outline, plus the original drop shadow. The apply script installs it. To try it without the script:
 
 ```bash
 mkdir -p "$HOME/.local/share/icons"
@@ -95,21 +136,9 @@ cp -a "$HOME/.config/omarchy/themes/blood/extras/Blood-Adwaita" "$HOME/.local/sh
 hyprctl setcursor Blood-Adwaita 24
 ```
 
-To keep it after restarting, add these lines to `~/.config/hypr/input.lua`:
+### Browsers
 
-```lua
-hl.env("XCURSOR_THEME", "Blood-Adwaita")
-hl.env("XCURSOR_SIZE", "24")
-```
-
-Also set the cursor for GTK and other desktop applications:
-
-```bash
-gsettings set org.gnome.desktop.interface cursor-theme 'Blood-Adwaita'
-gsettings set org.gnome.desktop.interface cursor-size 24
-```
-
-Restart any applications that still show the previous cursor.
+Chromium and Chrome draw text selection and the text caret inside web pages themselves. They do not read `gtk.css`, and Omarchy's browser theme (`chromium.theme`) only sets the browser's frame color. In testing, page and form selection stayed the browser's default blue and the caret stayed the text color. A website can also set its own `::selection` colors. Making browser selection red would need a browser extension or custom CSS injected into pages, which this theme does not do. Firefox was not tested.
 
 ## Optional: red Starship prompt
 
