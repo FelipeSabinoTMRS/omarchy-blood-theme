@@ -132,6 +132,58 @@ local function collect_syntax(names)
   return result
 end
 
+-- Code diffs: blood-lang.org #store .ic-line. The site uses translucent
+-- backgrounds; these are those colors flattened onto #0a0a0a.
+local DIFF = {
+  DiffAdd = { bg = "#1a2016" },
+  DiffDelete = { fg = "#4e4547", bg = "#240d10" },
+  DiffChange = { bg = "#1c1c1c" },
+  DiffText = { fg = "#d1bc8c", bg = "#1c1c1c", bold = true },
+  DiffTextAdd = { fg = "#d1bc8c", bg = "#1a2016", bold = true },
+
+  Added = { fg = "#9ccb7e" },
+  Removed = { fg = "#ff4258" },
+  Changed = { fg = "#ff4258" },
+  diffAdded = { fg = "#e2e2e2", bg = "#1a2016" },
+  diffRemoved = { fg = "#9a9192", bg = "#240d10" },
+  diffChanged = { fg = "#ff4258" },
+  diffOldFile = { fg = "#a8a195" },
+  diffNewFile = { fg = "#a8a195" },
+  diffFile = { fg = "#a8a195" },
+  diffIndexLine = { fg = "#686868" },
+  diffLine = { fg = "#a8a195" },
+  diffSubname = { fg = "#a8a195" },
+
+  ["@diff.plus"] = { fg = "#e2e2e2", bg = "#1a2016" },
+  ["@diff.minus"] = { fg = "#9a9192", bg = "#240d10" },
+  ["@diff.delta"] = { fg = "#ff4258", bg = "#240d10" },
+
+  GitSignsAdd = { fg = "#9ccb7e" },
+  GitSignsChange = { fg = "#9ccb7e" },
+  GitSignsDelete = { fg = "#ff4258" },
+  GitSignsChangedelete = { fg = "#ff4258" },
+  GitSignsTopdelete = { fg = "#ff4258" },
+  GitSignsDeleteVirt = { fg = "#ff4258" },
+  GitSignsDeleteVirtLn = { fg = "#9a9192", bg = "#240d10" },
+  GitSignsAddLn = { bg = "#1a2016" },
+  GitSignsChangeLn = { bg = "#240d10" },
+  GitSignsAddInline = { fg = "#d1bc8c", bg = "#1a2016" },
+  GitSignsChangeInline = { fg = "#ff4258", bg = "#240d10" },
+  GitSignsAddPreview = { fg = "#e2e2e2", bg = "#1a2016" },
+  GitSignsDeletePreview = { fg = "#9a9192", bg = "#240d10" },
+  GitSignsAddNr = { fg = "#9ccb7e" },
+  GitSignsChangeNr = { fg = "#9ccb7e" },
+  GitSignsDeleteNr = { fg = "#ff4258" },
+
+  DiffviewDiffAddAsDelete = { fg = "#9a9192", bg = "#240d10" },
+  DiffviewPrimary = { fg = "#a8a195", bold = true },
+  DiffviewFilePanelInsertions = { fg = "#9ccb7e" },
+  DiffviewFilePanelDeletions = { fg = "#ff4258" },
+  DiffviewStatusAdded = { fg = "#9ccb7e" },
+  DiffviewStatusUntracked = { fg = "#9ccb7e" },
+  DiffviewStatusDeleted = { fg = "#ff4258" },
+}
+
 local RED = "#dc1f3a"
 
 -- ver25 = vertical bar 25% of the cell width (thin beam).
@@ -147,6 +199,9 @@ local function apply()
   end
   vim.api.nvim_set_hl(0, "Normal", { fg = "#e2e2e2", bg = "#0a0a0a" })
   vim.api.nvim_set_hl(0, "NormalNC", { fg = "#e2e2e2", bg = "#0a0a0a" })
+  for name, h in pairs(DIFF) do
+    vim.api.nvim_set_hl(0, name, vim.deepcopy(h))
+  end
   vim.opt.guicursor = GUICURSOR
   -- In GUIs the bar uses the Cursor background; in terminals Neovim asks the
   -- terminal for a bar cursor, which keeps the terminal's own (red) color.
@@ -165,3 +220,125 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 })
 
 apply()
+
+
+-- Unified diff buffers: color the whole line, the +/- marker and the code
+-- separately, as on blood-lang.org.
+do
+  local ns = vim.api.nvim_create_namespace("BloodDiff")
+  local add_bg, del_bg = "#1a2016", "#240d10"
+
+  local function rgb(h)
+    return tonumber(h:sub(2, 3), 16), tonumber(h:sub(4, 5), 16), tonumber(h:sub(6, 7), 16)
+  end
+  -- The site renders removed code at 62% opacity.
+  local function dim(fg, bg)
+    local r1, g1, b1 = rgb(fg)
+    local r2, g2, b2 = rgb(bg)
+    return string.format("#%02x%02x%02x",
+      math.floor(r1 * .62 + r2 * .38 + .5),
+      math.floor(g1 * .62 + g2 * .38 + .5),
+      math.floor(b1 * .62 + b2 * .38 + .5))
+  end
+
+  local tokens = {
+    text = "#e3e1dd",
+    keyword = "#dc1f3a",
+    type = "#a8a195",
+    func = "#ffffff",
+    literal = "#d1bc8c",
+    punct = "#686868",
+  }
+  local function define()
+    for name, color in pairs(tokens) do
+      vim.api.nvim_set_hl(0, "BloodDiffAdd_" .. name, { fg = color, bg = add_bg })
+      vim.api.nvim_set_hl(0, "BloodDiffDel_" .. name, { fg = dim(color, del_bg), bg = del_bg })
+    end
+    vim.api.nvim_set_hl(0, "BloodDiffAddMarker", { fg = "#9ccb7e", bg = add_bg })
+    vim.api.nvim_set_hl(0, "BloodDiffDelMarker", { fg = "#ff4258", bg = del_bg })
+  end
+  define()
+  local group = vim.api.nvim_create_augroup("BloodDiff", { clear = true })
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = group,
+    callback = function() vim.schedule(define) end,
+  })
+
+  local keywords = {}
+  for w in ([[fn pub let mut const static struct enum impl trait type use mod
+    if else match for while loop in return break continue as where async await
+    def class import from export function var local end then elseif do
+    public private protected void new this self Self true false null nil None
+    package interface extends switch case default try catch finally throw
+    with yield lambda pass def]]):gmatch("%S+") do
+    keywords[w] = true
+  end
+  local types = {}
+  for w in ("u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64 str bool char String int float double"):gmatch("%S+") do
+    types[w] = true
+  end
+
+  vim.api.nvim_set_decoration_provider(ns, {
+    on_win = function(_, _, buf)
+      if not vim.api.nvim_buf_is_valid(buf) then return false end
+      return vim.bo[buf].filetype == "diff"
+    end,
+    on_line = function(_, win, buf, row)
+      local line = vim.api.nvim_buf_get_lines(buf, row, row + 1, false)[1]
+      if not line then return end
+      local sign = line:sub(1, 1)
+      if sign ~= "+" and sign ~= "-" then return end
+      if line:match("^%-%-%- ") or line:match("^%+%+%+ ") then return end
+      local added = sign == "+"
+      local prefix = added and "BloodDiffAdd_" or "BloodDiffDel_"
+      local function mark(s, e, hl)
+        vim.api.nvim_buf_set_extmark(buf, ns, row, s - 1, {
+          end_col = e, hl_group = hl, ephemeral = true, priority = 200,
+        })
+      end
+      local bg = added and "DiffAdd" or "DiffDelete"
+      vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
+        end_row = row + 1, end_col = 0,
+        hl_group = bg, hl_eol = true,
+        ephemeral = true, priority = 150,
+      })
+      if row + 1 >= vim.api.nvim_buf_line_count(buf) then
+        vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
+          line_hl_group = bg, ephemeral = true, priority = 150,
+        })
+      end
+      mark(1, 1, added and "BloodDiffAddMarker" or "BloodDiffDelMarker")
+      local i, n = 2, #line
+      while i <= n do
+        local s, e, kind = i, i, "text"
+        local c = line:sub(i, i)
+        local rest = line:sub(i)
+        local a, b
+        if rest:match("^//") then
+          e, kind = n, "punct"
+        elseif c == '"' or c == "'" then
+          a, b = line:find("^" .. c .. "[^" .. c .. "]*" .. c, i)
+          if a then e, kind = b, "literal" else kind = "punct" end
+        elseif rest:match("^%d") then
+          a, b = line:find("^%w+", i)
+          local _, b2 = line:find("^%d+%.%d+", i)
+          e, kind = b2 or b, "literal"
+        elseif rest:match("^[%a_]") then
+          a, b = line:find("^[%w_]+", i)
+          e = b
+          local word = line:sub(s, e)
+          if keywords[word] then kind = "keyword"
+          elseif types[word] or (word:match("^%u") and word:match("%l")) then kind = "type"
+          elseif line:sub(e + 1):match("^%s*%(") then kind = "func"
+          else kind = "text" end
+        elseif c:match("%s") then
+          kind = "text"
+        else
+          kind = "punct"
+        end
+        mark(s, e, prefix .. kind)
+        i = e + 1
+      end
+    end,
+  })
+end

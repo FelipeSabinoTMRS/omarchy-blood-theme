@@ -53,9 +53,9 @@
 "markup.quote" = "color5"
 
 # Diff
-"diff.plus" = "color2"
-"diff.minus" = "color1"
-"diff.delta" = "color4"
+"diff.plus" = { fg = "#9ccb7e", bg = "#1a2016" }
+"diff.minus" = { fg = "#ff4258", bg = "#240d10" }
+"diff.delta" = { fg = "#ff4258", bg = "#240d10" }
 
 # Leave the editor background transparent so the terminal background shows through
 "ui.background" = { }

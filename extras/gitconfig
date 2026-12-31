@@ -1,0 +1,24 @@
+# Blood theme: git diff colors from the code-change block on blood-lang.org.
+# Installed by extras/apply-blood-extras.sh and included from ~/.gitconfig.
+[color "diff"]
+    old        = "#9a9192 #240d10"
+    new        = "#e2e2e2 #1a2016"
+    oldMoved   = "#9a9192 #240d10"
+    oldMovedAlternative = "#9a9192 #240d10"
+    oldMovedDimmed = "#9a9192 #240d10"
+    oldMovedAlternativeDimmed = "#9a9192 #240d10"
+    newMoved   = "#9ccb7e #1a2016"
+    newMovedAlternative = "#9ccb7e #1a2016"
+    newMovedDimmed = "#9ccb7e #1a2016"
+    newMovedAlternativeDimmed = "#9ccb7e #1a2016"
+    meta       = "#a8a195"
+    frag       = "#a8a195"
+    context    = normal
+    commit     = "#d1bc8c"
+    whitespace = "#0a0a0a #dc1f3a"
+
+[color "status"]
+    added      = "#9ccb7e"
+    updated    = "#9ccb7e"
+    changed    = "#ff4258"
+    untracked  = "#ff4258"

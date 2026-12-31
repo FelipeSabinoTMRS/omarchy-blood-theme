@@ -162,6 +162,35 @@ EOF
   install_file "$EXTRAS_DIR/nvim/blood-extras.lua" "$HOME/.config/nvim/after/plugin/blood-extras.lua"
   log "Neovim: ~/.config/nvim/after/plugin/blood-extras.lua"
 
+  # Git diffs: a separate include file, appended so it overrides earlier settings.
+  install_file "$EXTRAS_DIR/gitconfig" "$HOME/.config/git/blood-extras.gitconfig"
+  # Full-line, syntax-colored git diff, unless the user already chose a pager.
+  if command -v python3 >/dev/null 2>&1 && command -v git >/dev/null 2>&1; then
+    install_file "$EXTRAS_DIR/blood-diff-pager.py" "$HOME/.config/git/blood-diff-pager.py"
+    local pager_value="" pager_found=0 cfg key value
+    for cfg in "$HOME/.config/git/config" "$HOME/.gitconfig"; do
+      [[ -f $cfg ]] || continue
+      for key in core.pager pager.diff; do
+        value=$(git config --file "$cfg" --get "$key" 2>/dev/null || true)
+        if [[ -n $value && $value != *blood-diff-pager.py* ]]; then
+          pager_found=1; pager_value=$value
+        fi
+      done
+    done
+    if (( pager_found )); then
+      log "Git: keeping your existing pager ($pager_value); using color.diff settings"
+    else
+      local pager_cmd
+      pager_cmd=$(python3 -c 'import shlex,sys; print("python3 " + shlex.quote(sys.argv[1]))' "$HOME/.config/git/blood-diff-pager.py")
+      git config --file "$HOME/.config/git/blood-extras.gitconfig" pager.diff "$pager_cmd"
+    fi
+  fi
+  append_block "$HOME/.gitconfig" "#" <<'EOF'
+[include]
+    path = ~/.config/git/blood-extras.gitconfig
+EOF
+  log "Git: diff colors in ~/.config/git/blood-extras.gitconfig (included from ~/.gitconfig)"
+
   # 4. Mouse pointer: Blood-Adwaita (burgundy fill, red outline).
   local icons="$HOME/.local/share/icons"
   mkdir -p "$icons"
@@ -212,7 +241,7 @@ revert() {
     if [[ $line == !* ]]; then
       r=${line#!}; f="$HOME/$r"
       case "$r" in
-        .config/hypr/input.lua|.config/gtk-*|.config/alacritty/*|.config/foot/*|.config/kitty/*|.config/ghostty/*)
+        .config/hypr/input.lua|.config/gtk-*|.config/alacritty/*|.config/foot/*|.config/kitty/*|.config/ghostty/*|.gitconfig)
         strip_block "$f"
         [[ -f $f && ! -s $f ]] && rm -f -- "$f"
         ;;
@@ -254,7 +283,7 @@ status() {
   for f in "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css" \
            "$HOME/.config/alacritty/alacritty.toml" "$HOME/.config/foot/foot.ini" \
            "$HOME/.config/kitty/kitty.conf" "$HOME/.config/ghostty/config" \
-           "$HOME/.config/hypr/input.lua"; do
+           "$HOME/.config/hypr/input.lua" "$HOME/.gitconfig"; do
     [[ -f $f ]] && grep -qF -- "$BEGIN_MARK" "$f" && log "  block present: $f"
   done
 }

@@ -38,7 +38,9 @@
     "bloodFunction": "#ffffff",
     "bloodLiteral": "#d1bc8c",
     "bloodComment": "#686868",
-    "bloodText": "#e2e2e2"
+    "bloodText": "#e2e2e2",
+    "bloodDiffAdded": "#9ccb7e",
+    "bloodDiffRemoved": "#ff4258"
   },
   "colors": {
     "accent": "accent",
@@ -73,8 +75,8 @@
     "mdQuoteBorder": "borderMuted",
     "mdHr": "borderMuted",
     "mdListBullet": "color5",
-    "toolDiffAdded": "color2",
-    "toolDiffRemoved": "color1",
+    "toolDiffAdded": "bloodDiffAdded",
+    "toolDiffRemoved": "bloodDiffRemoved",
     "toolDiffContext": "mutedText",
     "syntaxComment": "bloodComment",
     "syntaxKeyword": "bloodKeyword",

@@ -132,6 +132,58 @@ local function collect_syntax(names)
   return result
 end
 
+-- Code diffs: blood-lang.org #store .ic-line. The site uses translucent
+-- backgrounds; these are those colors flattened onto #0a0a0a.
+local DIFF = {
+  DiffAdd = { bg = "#1a2016" },
+  DiffDelete = { fg = "#4e4547", bg = "#240d10" },
+  DiffChange = { bg = "#1c1c1c" },
+  DiffText = { fg = "#d1bc8c", bg = "#1c1c1c", bold = true },
+  DiffTextAdd = { fg = "#d1bc8c", bg = "#1a2016", bold = true },
+
+  Added = { fg = "#9ccb7e" },
+  Removed = { fg = "#ff4258" },
+  Changed = { fg = "#ff4258" },
+  diffAdded = { fg = "#e2e2e2", bg = "#1a2016" },
+  diffRemoved = { fg = "#9a9192", bg = "#240d10" },
+  diffChanged = { fg = "#ff4258" },
+  diffOldFile = { fg = "#a8a195" },
+  diffNewFile = { fg = "#a8a195" },
+  diffFile = { fg = "#a8a195" },
+  diffIndexLine = { fg = "#686868" },
+  diffLine = { fg = "#a8a195" },
+  diffSubname = { fg = "#a8a195" },
+
+  ["@diff.plus"] = { fg = "#e2e2e2", bg = "#1a2016" },
+  ["@diff.minus"] = { fg = "#9a9192", bg = "#240d10" },
+  ["@diff.delta"] = { fg = "#ff4258", bg = "#240d10" },
+
+  GitSignsAdd = { fg = "#9ccb7e" },
+  GitSignsChange = { fg = "#9ccb7e" },
+  GitSignsDelete = { fg = "#ff4258" },
+  GitSignsChangedelete = { fg = "#ff4258" },
+  GitSignsTopdelete = { fg = "#ff4258" },
+  GitSignsDeleteVirt = { fg = "#ff4258" },
+  GitSignsDeleteVirtLn = { fg = "#9a9192", bg = "#240d10" },
+  GitSignsAddLn = { bg = "#1a2016" },
+  GitSignsChangeLn = { bg = "#240d10" },
+  GitSignsAddInline = { fg = "#d1bc8c", bg = "#1a2016" },
+  GitSignsChangeInline = { fg = "#ff4258", bg = "#240d10" },
+  GitSignsAddPreview = { fg = "#e2e2e2", bg = "#1a2016" },
+  GitSignsDeletePreview = { fg = "#9a9192", bg = "#240d10" },
+  GitSignsAddNr = { fg = "#9ccb7e" },
+  GitSignsChangeNr = { fg = "#9ccb7e" },
+  GitSignsDeleteNr = { fg = "#ff4258" },
+
+  DiffviewDiffAddAsDelete = { fg = "#9a9192", bg = "#240d10" },
+  DiffviewPrimary = { fg = "#a8a195", bold = true },
+  DiffviewFilePanelInsertions = { fg = "#9ccb7e" },
+  DiffviewFilePanelDeletions = { fg = "#ff4258" },
+  DiffviewStatusAdded = { fg = "#9ccb7e" },
+  DiffviewStatusUntracked = { fg = "#9ccb7e" },
+  DiffviewStatusDeleted = { fg = "#ff4258" },
+}
+
 return {
   {
     "omacom/aether.nvim",
@@ -147,6 +199,7 @@ return {
         highlights.NormalNC = { fg = "#e2e2e2", bg = "#0a0a0a" }
         highlights.Visual = { fg = "#0a0a0a", bg = "#dc1f3a" }
         highlights.VisualNOS = { fg = "#0a0a0a", bg = "#dc1f3a" }
+        for name, h in pairs(DIFF) do highlights[name] = vim.deepcopy(h) end
       end,
       colors = {
         bg = "#0a0a0a",

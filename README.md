@@ -71,6 +71,21 @@ The code colors are taken exactly from the default (non-kawaii) code samples on 
 
 ANSI white (7) is the theme's main foreground, `#f2f2f2`, from the site's `--bs-head-ink`. The site has only one gold, so the yellow and green terminal slots share it. Neovim, Helix, VS Code, Obsidian, Hermes and Pi use the exact token colors above; btop uses the same palette for its boxes, meters and graphs.
 
+### Code diffs
+
+Code diffs follow the code-change block on blood-lang.org. Green is used only for diffs here; the terminal's general ANSI green slot stays gold, so ordinary commands such as `ls` keep the main palette.
+
+| Part of the diff | Site CSS | Color in the theme |
+|---|---|---|
+| Removed line background | `#store .ic-line[data-mark="-"]` | `#dc1f3a1f`, flattened to `#240d10` |
+| Removed marker | `#store .ic-line[data-mark="-"] .ic-mark` | `#ff4258` |
+| Removed text | `#store .ic-line[data-mark="-"] .source-row` | Normal code colors at 62% opacity |
+| Added line background | `#store .ic-line[data-mark="+"]` | `#86b36a21`, flattened to `#1a2016` |
+| Added marker | `#store .ic-line[data-mark="+"] .ic-mark` | `#9ccb7e` |
+| Added and context text | Normal code tokens | Normal code colors |
+
+The extras script installs Git's `color.diff` settings and a small Git diff pager, `extras/blood-diff-pager.py`, for `git diff`. If you already have a Git pager configured, the script keeps it and uses the `color.diff` colors only.
+
 ## Wallpapers
 
 Cycle through the included wallpapers with `Super + Ctrl + Space` or `omarchy theme bg next`.
@@ -127,6 +142,7 @@ What it installs:
 | `~/.config/kitty/kitty.conf` | Thin red beam caret |
 | `~/.config/ghostty/config` | Thin red bar caret |
 | `~/.config/nvim/after/plugin/blood-extras.lua` | Thin red bar caret (`guicursor` `ver25`), red Visual selection, exact blood-lang.org syntax colors |
+| `~/.config/git/blood-extras.gitconfig`, `~/.config/git/blood-diff-pager.py`, `~/.gitconfig` | blood-lang.org colors for `git diff` |
 | `~/.local/share/icons/Blood-Adwaita` | Mouse pointer with burgundy fill and red outline |
 | `~/.config/hypr/input.lua` | `XCURSOR_THEME=Blood-Adwaita`, only if that file does not already set `XCURSOR_THEME` |
 
