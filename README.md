@@ -111,7 +111,7 @@ What it installs:
 | `~/.config/kitty/kitty.conf` | Thin red beam caret |
 | `~/.config/ghostty/config` | Thin red bar caret |
 | `~/.config/nvim/after/plugin/blood-extras.lua` | Thin red bar caret (`guicursor` `ver25`), red Visual selection |
-| `~/.local/share/icons/Blood-Adwaita` | Mouse pointer with red fill and light red outline |
+| `~/.local/share/icons/Blood-Adwaita` | Mouse pointer with burgundy fill and red outline |
 | `~/.config/hypr/input.lua` | `XCURSOR_THEME=Blood-Adwaita`, only if that file does not already set `XCURSOR_THEME` |
 
 Terminal configs are only touched for terminals that are installed or already configured. At the end the script runs `omarchy theme refresh`, which regenerates the theme files without changing the current wallpaper.
@@ -128,7 +128,7 @@ Restart open terminals, editors, and GTK apps afterwards. Log out and back in if
 
 ### Red mouse pointer
 
-Blood-Adwaita is the Adwaita pointer with a red `#dc1f3a` fill and a light red `#ff6b7f` outline, plus the original drop shadow. The apply script installs it. To try it without the script:
+Blood-Adwaita is the Adwaita pointer with a burgundy `#6b0f1e` fill and a red `#dc1f3a` outline, plus the original drop shadow. The apply script installs it. To try it without the script:
 
 ```bash
 mkdir -p "$HOME/.local/share/icons"

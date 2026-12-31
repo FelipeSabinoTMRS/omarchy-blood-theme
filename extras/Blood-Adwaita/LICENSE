@@ -4,9 +4,9 @@ Modified version of the Adwaita cursors by the GNOME Project.
 Source: https://gitlab.gnome.org/GNOME/adwaita-icon-theme
 Original package: adwaita-cursors 51.0-1 (Arch Linux).
 
-Modifications (2026): the black fill was recolored to red (#dc1f3a) and the white
-and light gray outlines to light red (#ff6b7f); gray shades in between are blended
-between those two reds. Drop shadows, transparency, hotspots, sizes, animation
+Modifications (2026): the black fill was recolored to burgundy (#6b0f1e) and the
+white and light gray outlines to red (#dc1f3a); gray shades in between are blended
+between those two colors. Drop shadows, transparency, hotspots, sizes, animation
 timings and aliases were preserved.
 
 This work is distributed under the same licensing terms as the original Adwaita

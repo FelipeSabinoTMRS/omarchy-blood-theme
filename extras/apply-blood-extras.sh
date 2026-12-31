@@ -162,7 +162,7 @@ EOF
   install_file "$EXTRAS_DIR/nvim/blood-extras.lua" "$HOME/.config/nvim/after/plugin/blood-extras.lua"
   log "Neovim: ~/.config/nvim/after/plugin/blood-extras.lua"
 
-  # 4. Mouse pointer: Blood-Adwaita (red fill, light red outline).
+  # 4. Mouse pointer: Blood-Adwaita (burgundy fill, red outline).
   local icons="$HOME/.local/share/icons"
   mkdir -p "$icons"
   record_original "$icons/$CURSOR_NAME"
