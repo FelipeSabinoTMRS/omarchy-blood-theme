@@ -94,7 +94,7 @@ Cycle through the included wallpapers with `Super + Ctrl + Space` or `omarchy th
 |---|---|
 | `backgrounds/2-blood-wordmark.png` | 4K still with the blood drop and BLOOD wordmark |
 | `backgrounds/3-blood-astronaut.mp4` | 1440p, 10-second looping astronaut animation |
-| `backgrounds/3-blood-astronaut.png` | Still frame of the astronaut |
+| `backgrounds/3-blood-clock.png` | 4K still of the halftone clock from the site's "system clock" widget, at 10:09; the base for the live clock overlay |
 
 ### Animated astronaut
 
@@ -104,12 +104,35 @@ The animation plays through Omarchy's built-in wallpaper engine, `owe`, and paus
 # Start the animated astronaut
 ~/.config/omarchy/themes/blood/animated-wallpaper.sh start
 
-# Switch to the still image of the astronaut
+# Switch to the System Clock wallpaper
 ~/.config/omarchy/themes/blood/animated-wallpaper.sh static
 
 # Stop the animation by switching to the wordmark wallpaper
 ~/.config/omarchy/themes/blood/animated-wallpaper.sh stop
 ```
+
+### Live System Clock
+
+While `3-blood-clock.png` is the current wallpaper, a small separate Quickshell instance draws the clock's hands at the real local time, with the second hand sweeping like on the site. It is `extras/blood-clock/shell.qml`, started by `extras/blood-clock/blood-clock.sh start`.
+
+- It draws on the bottom layer, above the wallpaper and below normal windows, and takes no clicks.
+- It checks the current wallpaper once a second and hides itself for any other wallpaper or theme. While hidden it uses no CPU.
+- The face, hands and center pin are pre-rendered images from the same drawing code as the site, so only the hand rotations change each frame (about 30 fps).
+- It starts at login through this line in `~/.config/hypr/autostart.lua`:
+
+```lua
+o.launch_on_start("bash $HOME/.config/omarchy/themes/blood/extras/blood-clock/blood-clock.sh start")
+```
+
+`extras/apply-blood-extras.sh` adds that line and starts the overlay; `extras/apply-blood-extras.sh --revert` stops it and removes the line.
+
+To turn the live clock off without reverting the other extras:
+
+```bash
+~/.config/omarchy/themes/blood/extras/blood-clock/blood-clock.sh stop
+```
+
+and remove the `blood-clock` line from `~/.config/hypr/autostart.lua` so it does not start again at login. The wallpaper then shows the still clock at 10:09.
 
 ## Lock screen
 
@@ -182,7 +205,12 @@ hyprctl setcursor Blood-Adwaita 24
 
 ### Browsers
 
-Chromium and Chrome draw text selection and the text caret inside web pages themselves. They do not read `gtk.css`, and Omarchy's browser theme (`chromium.theme`) only sets the browser's frame color. In testing, page and form selection stayed the browser's default blue and the caret stayed the text color. A website can also set its own `::selection` colors. Making browser selection red would need a browser extension or custom CSS injected into pages, which this theme does not do. Firefox was not tested.
+Chromium and Chrome draw text selection and the text caret inside web pages themselves; they do not read `gtk.css`. The theme ships a tiny extension in `extras/chromium-blood/` that injects `::selection { background: #dc1f3a; color: #0a0a0a }` and a red `caret-color` into every page.
+
+- Omarchy's Chromium: append `,$HOME/.config/omarchy/themes/blood/extras/chromium-blood` to the `--load-extension=` line in `~/.config/chromium-flags.conf`, then restart the browser.
+- Google Chrome: open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and pick that folder.
+
+The browser's own UI (address bar, tabs, `chrome://` pages) can't be styled by an extension, and the caret width can't be changed.
 
 ## Optional: red Starship prompt
 
@@ -214,7 +242,7 @@ Open a new terminal or run another command to see the change. This prompt config
 
 ## Credits
 
-- Visual design, palette, and astronaut animation inspired by [Blood](https://blood-lang.org/) by [Anomaly](https://github.com/anomalyco). The astronaut wallpaper was reimplemented from the MIT-licensed [Blood source code](https://github.com/anomalyco/blood).
+- Visual design, palette, and astronaut animation inspired by [Blood](https://blood-lang.org/) by [Anomaly](https://github.com/anomalyco). The astronaut and System Clock wallpapers were reimplemented from the MIT-licensed [Blood source code](https://github.com/anomalyco/blood).
 - Original Adwaita cursors by the GNOME Project.
 - [Omarchy](https://github.com/basecamp/omarchy), which provides the theming system.
 

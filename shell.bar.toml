@@ -1,0 +1,10 @@
+[bar]
+# Top bar: icons and labels in Blood red (--bs-red) on the near-black ground.
+background       = "#0a0a0a"
+background-alpha = 1.0
+text             = "#dc1f3a"
+# Modules calling attention to themselves (recording, alerts, updates)
+active           = "#ff4258"
+scale-with-font  = true
+size-horizontal  = 26
+size-vertical    = 28

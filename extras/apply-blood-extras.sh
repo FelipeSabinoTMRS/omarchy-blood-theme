@@ -231,6 +231,25 @@ EOF
   fi
   log "Mouse pointer: $CURSOR_NAME installed in $icons"
 
+  # Live System Clock wallpaper: autostart the separate Quickshell overlay.
+  # It only draws while backgrounds/3-blood-clock.png is the current wallpaper.
+  local autostart="$HOME/.config/hypr/autostart.lua"
+  if [[ -d $EXTRAS_DIR/blood-clock ]]; then
+    if [[ -f $autostart ]] && grep -qF -- "blood-clock/blood-clock.sh" "$autostart" && ! grep -qF -- "$BEGIN_MARK" "$autostart"; then
+      : # already started from autostart.lua outside a managed block
+    else
+      append_block "$autostart" "--" <<'EOF'
+-- Blood theme: live System Clock wallpaper overlay.
+o.launch_on_start("bash $HOME/.config/omarchy/themes/blood/extras/blood-clock/blood-clock.sh start")
+EOF
+    fi
+    chmod +x "$EXTRAS_DIR/blood-clock/blood-clock.sh" 2>/dev/null || true
+    if [[ -n ${WAYLAND_DISPLAY:-} ]]; then
+      bash "$EXTRAS_DIR/blood-clock/blood-clock.sh" start >/dev/null 2>&1 || true
+    fi
+    log "Live System Clock: autostart added to ~/.config/hypr/autostart.lua"
+  fi
+
   refresh_theme
   log "Done. Restart open terminals, GTK apps and browsers to see every change."
 }
@@ -268,6 +287,17 @@ revert() {
   fi
   if command -v hyprctl >/dev/null 2>&1 && [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then
     hyprctl setcursor Adwaita "$CURSOR_SIZE" >/dev/null || true
+  fi
+  # Live System Clock overlay: stop it and drop its autostart line.
+  if [[ -x $EXTRAS_DIR/blood-clock/blood-clock.sh ]]; then
+    bash "$EXTRAS_DIR/blood-clock/blood-clock.sh" stop >/dev/null 2>&1 || true
+  fi
+  local autostart="$HOME/.config/hypr/autostart.lua"
+  if [[ -f $autostart ]] && grep -qF -- "blood-clock/blood-clock.sh" "$autostart"; then
+    strip_block "$autostart"
+    awk '/^-- Blood theme: live System Clock wallpaper overlay/ {skip=1; next} skip && /blood-clock\/blood-clock\.sh/ {skip=0; next} {skip=0; print}' "$autostart" > "$autostart.blood-tmp"
+    cat -- "$autostart.blood-tmp" > "$autostart"
+    rm -f -- "$autostart.blood-tmp"
   fi
   mv -- "$STATE" "$STATE.reverted-$(date +%Y%m%d%H%M%S)"
   refresh_theme

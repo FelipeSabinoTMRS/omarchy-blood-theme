@@ -7,7 +7,7 @@ action=start
 if [[ $# -gt 0 ]]; then action="$1"; fi
 case "$action" in
   start) name=3-blood-astronaut.mp4 ;;
-  static) name=3-blood-astronaut.png ;;
+  static) name=3-blood-clock.png ;;
   stop) name=2-blood-wordmark.png ;;
   *) echo "Usage: $0 [start|static|stop]" >&2; exit 1 ;;
 esac

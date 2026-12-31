@@ -24,3 +24,25 @@ spinbutton,
   caret-color: #dc1f3a;
 }
 
+
+/* Near-black grounds (blood-lang.org --bs-ground) */
+@define-color window_bg_color #0a0a0a;
+@define-color view_bg_color #0a0a0a;
+@define-color headerbar_bg_color #0a0a0a;
+@define-color headerbar_backdrop_color #0a0a0a;
+@define-color sidebar_bg_color #090909;
+@define-color sidebar_backdrop_color #090909;
+@define-color secondary_sidebar_bg_color #090909;
+@define-color popover_bg_color #0a0a0a;
+@define-color dialog_bg_color #0a0a0a;
+@define-color card_bg_color #111111;
+@define-color thumbnail_bg_color #111111;
+@define-color theme_bg_color #0a0a0a;
+@define-color theme_base_color #0a0a0a;
+@define-color theme_unfocused_bg_color #0a0a0a;
+@define-color theme_unfocused_base_color #0a0a0a;
+@define-color insensitive_bg_color #0a0a0a;
+@define-color accent_bg_color #dc1f3a;
+@define-color accent_color #dc1f3a;
+menu, .menu, popover > contents, popover.menu > contents, .context-menu, tooltip, tooltip.background { background-color: #0a0a0a; }
+
