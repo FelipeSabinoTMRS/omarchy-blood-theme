@@ -103,7 +103,7 @@ For security, themes installed from Git with `omarchy theme install` do not appl
 
 ## Selection and text caret
 
-Selected text is highlighted in Blood red `#dc1f3a` with white text (contrast 4.9:1). This comes from `selection` and `selection_foreground` in [`colors.toml`](colors.toml), so it applies to the terminals (Alacritty, Foot, Kitty, Ghostty), Neovim's Visual mode, Helix, VS Code, Obsidian, and btop's selected row.
+Selected text is highlighted in Blood red `#dc1f3a` with black `#0a0a0a` text (contrast 4.1:1). This comes from `selection` and `selection_foreground` in [`colors.toml`](colors.toml), so it applies to the terminals (Alacritty, Foot, Kitty, Ghostty), Neovim's Visual mode, Helix, VS Code, Obsidian, and btop's selected row.
 
 Omarchy 4.6.1 has no theme key for the text caret color: terminals and Neovim get a white caret from `bright_foreground`. The caret shape is also a setting of each app, not of the theme. Both are handled by the extras script below.
 
@@ -121,7 +121,7 @@ What it installs:
 
 | Where | Change |
 |---|---|
-| `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/gtk.css` | Red selection with white text, red text caret in GTK 3 and GTK 4 apps |
+| `~/.config/gtk-3.0/gtk.css`, `~/.config/gtk-4.0/gtk.css` | Red selection with black text, red text caret in GTK 3 and GTK 4 apps |
 | `~/.config/foot/foot.ini` | Thin red beam caret (`style=beam`, `beam-thickness=1px`) |
 | `~/.config/alacritty/alacritty.toml` | Thin red beam caret |
 | `~/.config/kitty/kitty.conf` | Thin red beam caret |

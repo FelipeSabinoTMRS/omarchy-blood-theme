@@ -145,6 +145,8 @@ return {
         for name, h in pairs(collect_syntax(names)) do highlights[name] = h end
         highlights.Normal = { fg = "#e2e2e2", bg = "#0a0a0a" }
         highlights.NormalNC = { fg = "#e2e2e2", bg = "#0a0a0a" }
+        highlights.Visual = { fg = "#0a0a0a", bg = "#dc1f3a" }
+        highlights.VisualNOS = { fg = "#0a0a0a", bg = "#dc1f3a" }
       end,
       colors = {
         bg = "#0a0a0a",
@@ -179,7 +181,7 @@ return {
         foreground = "#f2f2f2",
         background = "#0a0a0a",
         selection = "#dc1f3a",
-        selection_foreground = "#ffffff",
+        selection_foreground = "#0a0a0a",
         selection_background = "#dc1f3a",
       },
     },

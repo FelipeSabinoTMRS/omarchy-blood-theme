@@ -153,8 +153,8 @@ local function apply()
   vim.api.nvim_set_hl(0, "Cursor", { fg = "#0a0a0a", bg = RED })
   vim.api.nvim_set_hl(0, "lCursor", { fg = "#0a0a0a", bg = RED })
   vim.api.nvim_set_hl(0, "TermCursor", { fg = "#0a0a0a", bg = RED })
-  vim.api.nvim_set_hl(0, "Visual", { fg = "#ffffff", bg = RED })
-  vim.api.nvim_set_hl(0, "VisualNOS", { fg = "#ffffff", bg = RED })
+  vim.api.nvim_set_hl(0, "Visual", { fg = "#0a0a0a", bg = RED })
+  vim.api.nvim_set_hl(0, "VisualNOS", { fg = "#0a0a0a", bg = RED })
 end
 
 vim.api.nvim_create_autocmd("ColorScheme", {

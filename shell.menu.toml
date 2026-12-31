@@ -1,0 +1,16 @@
+[menu]
+# Cards, rows, and selected-row treatment. Alpha companions (where present)
+# go from 0 (invisible) to 1 (opaque). scrim is the full-screen dim layer
+# behind the card. Clipboard and emojis inherit these tokens.
+background                = "#0a0a0a"
+background-alpha          = 1.0
+text                      = "#f2f2f2"
+border                    = "hyprland.active-border-foreground"
+border-alpha              = 1.0
+scrim                     = "#0a0a0a"
+scrim-alpha               = 0.5
+selected-background       = "#dc1f3a"
+selected-background-alpha = 1.0
+selected-text             = "#0a0a0a"
+selected-border           = "hyprland.active-border-foreground"
+selected-border-alpha     = 0.25

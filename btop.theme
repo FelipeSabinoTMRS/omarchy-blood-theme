@@ -1,4 +1,4 @@
-# Blood btop theme (site palette). Selected rows use white text on the Blood red selection.
+# Blood btop theme (site palette). Selected rows use black (#0a0a0a) text on the Blood red selection.
 
 # Main background, empty for terminal default, need to be empty if you want transparent background
 theme[main_bg]="#0a0a0a"
@@ -16,7 +16,7 @@ theme[hi_fg]="#f23652"
 theme[selected_bg]="#dc1f3a"
 
 # Foreground color of selected item in processes box
-theme[selected_fg]="#ffffff"
+theme[selected_fg]="#0a0a0a"
 
 # Color of inactive/disabled text
 theme[inactive_fg]="#686868"

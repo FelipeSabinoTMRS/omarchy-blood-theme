@@ -105,3 +105,15 @@
 .search-result-file-title {
   color: var(--interactive-accent);
 }
+
+/* Selected text */
+::selection {
+  background-color: #dc1f3a;
+  color: #0a0a0a;
+  -webkit-text-fill-color: #0a0a0a;
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused .cm-selectionBackground,
+.cm-editor .cm-selectionLayer .cm-selectionBackground {
+  background: #dc1f3a;
+}

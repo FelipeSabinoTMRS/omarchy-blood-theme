@@ -3,7 +3,7 @@ selection,
 *:selected,
 *:selected:focus {
   background-color: #dc1f3a;
-  color: #ffffff;
+  color: #0a0a0a;
 }
 
 label selection,
@@ -11,7 +11,7 @@ label:selected,
 *:selected label,
 *:selected label:selected {
   background-color: #dc1f3a;
-  color: #ffffff;
+  color: #0a0a0a;
 }
 
 /* Text caret */
