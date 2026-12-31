@@ -6,7 +6,7 @@ Built for **Omarchy 4.6.1**. Omarchy generates the configurations for your termi
 
 ![Blood theme preview](preview.png)
 
-![Blood wallpapers: drop, wordmark, and astronaut](screenshots/wallpapers.png)
+![Blood wallpapers: wordmark and astronaut](screenshots/wallpapers.png)
 
 ## Install
 
@@ -35,7 +35,7 @@ omarchy theme set blood
 | dark_foreground | `#686868` |
 | muted | `#686868` |
 | selection | `#dc1f3a` |
-| selection_foreground | `#ffffff` |
+| selection_foreground | `#0a0a0a` |
 | red | `#dc1f3a` |
 | bright_red | `#ff4258` |
 | orange | `#ff4258` |
@@ -92,7 +92,6 @@ Cycle through the included wallpapers with `Super + Ctrl + Space` or `omarchy th
 
 | Wallpaper | Description |
 |---|---|
-| `backgrounds/1-blood-drop.png` | 4K still with a small red drop |
 | `backgrounds/2-blood-wordmark.png` | 4K still with the blood drop and BLOOD wordmark |
 | `backgrounds/3-blood-astronaut.mp4` | 1440p, 10-second looping astronaut animation |
 | `backgrounds/3-blood-astronaut.png` | Still frame of the astronaut |
@@ -108,9 +107,22 @@ The animation plays through Omarchy's built-in wallpaper engine, `owe`, and paus
 # Switch to the still image of the astronaut
 ~/.config/omarchy/themes/blood/animated-wallpaper.sh static
 
-# Stop the animation by switching to the blood drop wallpaper
+# Stop the animation by switching to the wordmark wallpaper
 ~/.config/omarchy/themes/blood/animated-wallpaper.sh stop
 ```
+
+## Lock screen
+
+`shell.lock.toml` sets the outline of the Quickshell session lock screen's password field to Blood red `#dc1f3a`, both when idle and active and after a wrong password. Password text and dots stay `#f2f2f2`.
+
+The boot drive-unlock screen and the login screen (the ones with an eye inside the password field) are separate system screens. Their outline uses `splash_foreground`, falling back to `foreground`, which also colors the text and password dots. To change only the login screen's outline without changing its text, apply the optional patch as an administrator:
+
+```bash
+sudo patch --dry-run -d /usr/share/omarchy -p1 < ~/.config/omarchy/themes/blood/extras/login-border.patch
+sudo patch -d /usr/share/omarchy -p1 < ~/.config/omarchy/themes/blood/extras/login-border.patch
+```
+
+Undo it with `sudo patch -R -d /usr/share/omarchy -p1 < ~/.config/omarchy/themes/blood/extras/login-border.patch`. An Omarchy update may overwrite this patch, and while applied it also affects other themes' login screens. The drive-unlock screen shown before the disk is unlocked is stored in the boot image and is not changed by this patch.
 
 ## Neovim
 

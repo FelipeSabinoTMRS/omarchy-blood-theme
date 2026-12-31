@@ -1,0 +1,14 @@
+[lock]
+# Omarchy session lock screen (Quickshell shell/plugins/lock/LockView.qml).
+# Only the password field outline is locked to the theme red.
+background       = "#0a0a0a"
+background-alpha = 0.8
+text             = "#f2f2f2"
+placeholder      = "#a3a3a3"
+text-error       = "#dc1f3a"
+border           = "#dc1f3a"
+border-active    = "#dc1f3a"
+border-error     = "#dc1f3a"
+border-alpha     = 1.0
+selection        = "#dc1f3a"
+selection-alpha  = 0.45

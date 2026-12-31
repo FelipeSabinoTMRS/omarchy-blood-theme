@@ -8,7 +8,7 @@ if [[ $# -gt 0 ]]; then action="$1"; fi
 case "$action" in
   start) name=3-blood-astronaut.mp4 ;;
   static) name=3-blood-astronaut.png ;;
-  stop) name=1-blood-drop.png ;;
+  stop) name=2-blood-wordmark.png ;;
   *) echo "Usage: $0 [start|static|stop]" >&2; exit 1 ;;
 esac
 if [[ $(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null) != blood ]]; then

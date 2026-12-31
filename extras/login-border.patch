@@ -1,0 +1,13 @@
+--- a/default/splash/ui/Splash.qml
++++ b/default/splash/ui/Splash.qml
+@@ -104,7 +104,9 @@
+       anchors.fill: parent
+       color: Qt.rgba(0, 0, 0, 0.05)
+       border.width: 2
+-      border.color: field.color
++      // >>> blood-login-border >>>
++      border.color: window.password.failed ? window.colors.error : "#dc1f3a"
++      // <<< blood-login-border <<<
+     }
+ 
+     Eye {
